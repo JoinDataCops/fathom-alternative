@@ -1,184 +1,99 @@
 # DataCops vs Fathom
 
-Let's be real. Fathom Analytics is a great product. I am not going to pretend otherwise just to write a comparison post.
+I have set up Fathom on a dozen sites and I would do it again tomorrow. **It is a genuinely good product.** So when I tell you it is not enough for a team running paid acquisition, that is not a teardown. **It is a scope problem.**
 
-Fathom is what cookieless, no-banner traffic counting should look like. Polished dashboard, fast script, no IP storage, GDPR-friendly without legal gymnastics. If your only job is 'count what already happened on my marketing pages', Fathom is one of the cleanest tools on the market.
+Fathom answers one question well: how many people came, and from roughly where. That is traffic counting, and it does it cleanly, privately, without a [cookie banner](/first-party-consent-manager-platform). If that is all you need, stop reading and go use Fathom.
 
-The trouble is that 'count what already happened' is rarely the only job in 2026.
+It is a fine choice.
 
-December 1, 2024 was the ownership change. Jack Ellis acquired Fathom and Paul Jarvis exited day-to-day operations, retained part-time for design only. Fathom is now a deliberate single-founder operation focused on incremental shipping. Their own acquisition post said it. Roadmap is privacy-pure traffic analytics. No CAPI, no server-side ad-platform integrations, no IVT or bot scoring beyond basic exclusion lists. That is the choice they made and they are honest about it.
+But the moment your business depends on conversions and ad spend, the question changes. Now you need to know which spend produced revenue, you need to send that signal back to Meta and Google, and you need to know how much of what you measured was a bot. **Fathom does none of that, and it was never built to.**
 
-Then the 2026 environment landed on top:
+This is not a "Fathom is bad" post. This is a **"Fathom for counts, DataCops for revenue trust"** post. DataCops keeps the part of Fathom you actually like - privacy-respecting, first-party, no creepy cross-site tracking - and adds the revenue infrastructure underneath: server-side conversion forwarding to the ad platforms, bot filtering before the data counts, and a clean split between anonymous and identifiable data.
 
-- $63B in ad spend wasted on invalid traffic in 2026 (MediaPost, Jan 2026)
-- 8.51% of all paid clicks invalid, ~1 in 12 (Fraudlogix 2026)
-- 37% of all web traffic from bots (Imperva via TrafficGuard 2026)
-- Only 31% of global users accept tracking cookies (Cookie-Script benchmarks 2026)
-- June 15, 2026: Google Signals loses authority over ad data; Consent Mode `ad_storage` becomes the sole gate for GA4 and Ads (PPC Land)
-- Documented 90% overnight Google Ads conversion drop from misconfigured Consent Mode V2 signals (PPC Land, July 2025)
-
-This is not a Fathom-replacement post. Fathom does not need replacing for what it does. This is the comparison you read when you keep Fathom for the dashboard and ask what else needs to be in the stack the day someone starts spending money on Meta or Google ads.
-
----
+See the [Conversion API overview](/conversion-api), [fraud traffic validation](/fraud-traffic-validation), and the [Fathom comparison page](/alternative/fathom-alternative).
 
 ## Quick stuff people keep asking
 
-**Is Fathom Analytics worth it?**
+**Is Fathom Analytics worth it?** For traffic insight, yes. It is fast, private, simple, and you will not fight a cookie banner. The "worth it" question only goes sideways when you expect it to do conversion attribution and CAPI work it was never designed for.
 
-For traffic counting, yes. Polished, cookieless, no-banner, EU servers. Pricing in 2026 runs $15/mo for 100K pageviews up to $470/mo for 25M. Ecommerce/event tracking and API are included on every tier.
+**What is the best alternative to Fathom Analytics?** Depends what you outgrew. Want a heavier product-analytics suite? [PostHog](/alternative/posthog-alternative).
 
-**Is Fathom Analytics GDPR compliant?**
+**Want the same privacy posture plus revenue tracking, CAPI, and bot filtering?** DataCops. Want another lightweight counter?
 
-Yes, by design. Cookieless, no IP storage, no banner needed for the analytics surface alone. But the GDPR posture covers Fathom only. Anything else you run on the page (Meta Pixel, Google Ads tag) needs its own consent path.
+[Plausible](/alternative/plausible-alternative) or Simple Analytics, but you will hit the same conversion ceiling.
 
-**Does Fathom Analytics use cookies?**
+**Is Fathom Analytics GDPR compliant?** Yes. Fathom is built cookieless and privacy-first, which is its whole pitch and a real strength. One caveat worth understanding: [cookieless analytics](/resources/best-cookieless-analytics-tools-in-2026) is largely an EU legal hack.
 
-No.
+It keeps you off the cookie banner, but it does not give you the conversion-grade data a revenue team needs. Compliant and complete are not the same thing.
 
-**Can Fathom track conversions?**
+**Does Fathom Analytics use cookies?** No. That is the point of it, and it is why you skip the consent banner. The tradeoff is that the same design that keeps it cookieless also keeps it from doing identity-level conversion tracking.
 
-It can record events. It cannot deliver server-side conversions to Meta CAPI, Google Ads CAPI, TikTok Events API or LinkedIn Insight CAPI. PostHog's own Fathom comparison flagged this as the main reason teams outgrow Fathom once they start running paid campaigns.
+**How does Fathom compare to Plausible?** Very similar. Both are lightweight, privacy-first, cookieless traffic counters. Choosing between them is mostly taste and [pricing](/pricing).
 
-**How does Fathom compare to Plausible?**
+Neither does CAPI, server-side conversion forwarding, or bot filtering, so if that is your gap, the Fathom-versus-Plausible question is the wrong one.
 
-Fathom is more polished, Plausible is roughly half the price. Both are deliberately narrow on conversion and attribution. Both are good at what they do.
+**Can Fathom track conversions?** It can track goal events and pageviews tied to a goal. What it cannot do is server-side conversion tracking, send those conversions to Meta or Google through their APIs, or filter bots out of the conversion count. So it tells you something converted.
 
-**What is the best alternative to Fathom Analytics?**
+It does not feed your ad platforms or vouch for the quality of that signal.
 
-Depends on what you outgrew. Want product analytics depth (funnels, recordings, session paths)? PostHog. Want a privacy peer at half the price? Plausible. Want to keep Fathom but add CAPI + bot filtering + consent management on a first-party CNAME? DataCops slots next to it.
+**Is Fathom better than Google Analytics?** For privacy, simplicity, and not needing a consent banner - clearly. For ad attribution and conversion measurement, [GA4](/alternative/ga4-alternative) does more, though it is also a third-party script that gets blocked and bot-contaminated like any other. The honest answer is that the real upgrade for a revenue team is neither: it is a first-party architecture that does CAPI and bot filtering.
 
----
+Fathom does not, GA4 does it on compromised data.
 
-## The privacy-pure analytics tier (Fathom's home turf)
+## Where Fathom stops and what that costs you
 
-This is where Fathom sits. The brief is narrow and intentional: count traffic, respect privacy, ship no marketing infrastructure on top.
+Fathom is a clean traffic counter. The structural limit is that it ends at the count. Walk the layers a paid-acquisition team actually cares about and you can see exactly where the line is.
 
-**1. Fathom Analytics**
+No server-side conversion API. When someone buys, that conversion needs to travel back to Meta and Google so their algorithms can learn who to target. Fathom does not forward conversions through CAPI.
 
-The Good: Cleanest privacy-pure dashboard on the market. Cookieless, no banner needed for the analytics layer, EU servers. Polished UI that wins on aesthetics in head-to-head reviews. Single-founder operation with a clear, honest roadmap. Ecommerce/event tracking and API included on every tier.
+So your ad platforms are learning from browser-side pixels alone - the exact signal that gets blocked and degraded most. Every conversion the pixel misses is a conversion Meta never learns from.
 
-Frustrations: No CAPI. No Meta or Google Ads server-side integration. No IVT or bot scoring beyond basic exclusion lists. Pretty Insights' 2026 review put it bluntly: 'shows what happened but rarely why or how'. No funnels, no session recordings, no journey maps, no advertising integrations. Most expensive of the privacy-pure trio at the same traffic tier.
+No bot or invalid-traffic filtering. This is the one that quietly poisons everything. A meaningful share of web traffic is not human.
 
-Wish List: A 'paid-traffic mode' that at least flags IVT in the dashboard. Consent-mode signal handoff to Google Ads. Optional CAPI module.
+Scrapers, automated agents, click farms. Fathom counts sessions; it does not separate the bots out. So your "traffic up **20%**" might be a bot wave, and you would not know.
 
-Value for Money: 7/10. Excellent for counting. Limited the moment paid acquisition shows up.
+For a counter, that is a footnote. For a team about to forward conversions to an ad platform, it is the whole game.
 
-Pricing: $15/mo for 100K pageviews up to $470/mo for 25M. Ecommerce/events/API on every tier.
+Here is why bot contamination is not abstract. A company called PillarlabAI ran a honeypot on their signup flow. 3,000 signups. **77%** turned out fraudulent, and 650 of them came from a single device [fingerprint](/alternative/fingerprintjs-alternative). One machine wearing 650 faces.
 
----
+If a signup tool counts those as real and forwards them as conversions, the ad platform learns "find me more people like these 650." It then goes and finds more bots, because bots are what it was shown. Your cost-per-acquisition looks fine in the dashboard while your real-customer rate quietly rots. Garbage in, garbage optimized, garbage out.
 
-**2. Plausible Analytics**
+No two-tier data separation. Anonymous session analytics - counts, sources, page paths - are always legal to collect, with no consent needed. Identifiable, person-level data is the part that needs consent.
 
-The Good: Self-hosted Community Edition is free; cloud is roughly $9/mo, ~50% cheaper than Fathom at the same tier. Genuinely simple dashboard. EU-resident. Same privacy posture as Fathom.
+Fathom collapses to anonymous-only by design, which is privacy-clean but means it cannot do the consented, identifiable conversion tracking a revenue team needs. There is no second tier to switch on when you are ready for it.
 
-Frustrations: Funnels and Looker Studio export are paywalled at higher tiers. Same conversion-tracking gap as Fathom. UI is utilitarian compared to Fathom's polish.
+So the gap is not "Fathom is missing a feature." It is that Fathom is a counting tool and you have grown into a revenue-measurement problem. Different category.
 
-Wish List: Lighter funnels on the entry tier. Consent-mode integration.
+## Where DataCops fits
 
-Value for Money: 7.5/10. The cleanest privacy-first pick on price.
+DataCops is built for the layer Fathom stops at. First-party architecture on your own subdomain, so collection is far more resilient to blockers than a third-party pixel. Conversions forwarded server-side through CAPI to Meta, Google, TikTok, and LinkedIn, so the ad platforms learn from a cleaner signal.
 
-Pricing: From ~$9/mo cloud, free self-hosted Community Edition.
+Bot filtering at the moment of ingestion, scored against a 361.8 billion-plus IP database, so invalid traffic is separated before it counts as a conversion. And two real data tiers: anonymous analytics that flow unconditionally, identifiable data that respects consent. There is also SignUp Cops, which adds identity intelligence at the signup moment if fake accounts are your problem.
 
----
+I am not going to oversell it. DataCops is a newer brand than the legacy analytics names, and [SOC 2](/enterprise) Type II is still in progress, so a heavily regulated buyer might need to wait. The shared CAPI path is in verification, not something I will claim is fully live.
 
-**3. Simple Analytics**
+What I will claim plainly: if your problem is "Fathom counts traffic but I need conversion trust and bot-clean signal feeding my ads," DataCops is built for that exact problem and Fathom is not.
 
-The Good: Cookieless, EU-resident, very small script footprint, friendly pricing for SMB.
+## Decision guide
 
-Frustrations: Narrower analytics surface than Plausible or Fathom. No CAPI. No deep event tracking.
+You run a content site or blog and just want clean private traffic numbers. Stay on Fathom. Do not overbuy.
 
-Wish List: Funnels.
+You run any kind of paid acquisition and need conversions to reach Meta and Google. Fathom cannot do that. You need CAPI.
 
-Value for Money: 6.5/10. Solid for tiny sites.
+You are scaling ad spend and your cost-per-acquisition looks oddly stable while revenue does not. Suspect bot contamination. Get filtering before you optimize further.
 
-Pricing: From $9/mo.
+You run a Shopify or ecommerce store living on Meta and Google ads. Fathom counts visitors but cannot vouch for or forward your conversions. You have outgrown it.
 
----
+You want to keep your privacy posture and skip the cookie banner but also need real conversion tracking. That is the exact DataCops slot.
 
-**4. Umami**
+You are a regulated enterprise that needs SOC 2 Type II today. Note that DataCops has it in progress, and time your move accordingly.
 
-The Good: Open-source, self-host friendly, lightweight. Strong dev community.
+## You did not pick the wrong analytics tool
 
-Frustrations: Self-host means you own the uptime. Cloud version is younger. No CAPI, no ads integration.
+The mistake is framing this as "Fathom versus a better analytics tool." It is not an analytics-tool problem. Fathom is doing its job. The problem is that traffic counting and revenue measurement are two different jobs, and you have been asking one tool to do both.
 
-Wish List: Managed cloud tier on par with Fathom polish.
-
-Value for Money: 7/10. Best free pick if you can self-host.
-
-Pricing: Free self-host. Cloud tiers from low single digits.
+Keep Fathom for what it is good at if you like. But ask yourself the real question. When your last sale happened, did that conversion ever reach Meta and Google as a clean, bot-filtered signal - or did your ad platforms just keep optimizing in the dark?
 
 ---
 
-## The product analytics escape hatch
-
-When people outgrow Fathom they often jump here, not because product analytics is the same job, but because they need depth that privacy-pure analytics intentionally does not ship.
-
-**5. PostHog**
-
-The Good: Free tier with 1M events/mo. Funnels, session recordings, feature flags, A/B testing, product analytics depth Fathom does not pretend to have. Aggressively publishing Fathom-comparison content.
-
-Frustrations: Heavier than what most marketing teams need. Self-hosted setup is real engineering. Privacy posture is configurable, not the default Fathom-style 'no cookies, no banner' shape.
-
-Wish List: A lighter marketing-pages SKU.
-
-Value for Money: 8/10. Best fit if the gap was product analytics.
-
-Pricing: Free 1M events/mo, scales by event volume.
-
----
-
-## The trust-infrastructure tier (where the paid-acquisition gap actually lives)
-
-This is the tier the existing 'Fathom alternative' SERP misses entirely. Every listicle stays in the privacy-pure lane or jumps to product analytics. Nobody bundles the paid-acquisition gap (CAPI, IVT, Consent Mode) as a single trust layer.
-
-That is the gap to surface. Fathom is great for the dashboard. The day someone starts spending on Meta or Google ads, three things change:
-
-1. You need server-side CAPI to recover conversions ITP and ad blockers blocked.
-2. You need IVT/bot filtering on the events you forward to ad networks (8.51% of paid clicks invalid).
-3. You need Consent Mode V2 signal handling, especially after the June 15, 2026 cutover.
-
-Fathom does none of these on purpose. That is what they shipped, and they are honest about it.
-
-**6. DataCops**
-
-The Good: First-party CNAME on your own subdomain (datacops.yourdomain.com), so the analytics layer survives uBlock, Brave Shields, Pi-hole, iOS Safari ITP and Consent Mode v2. Recovers 15 to 25% of session data lost to client-side blocking. Server-side CAPI to Meta, Google Ads, TikTok and LinkedIn with deduplication and EMQ optimization. 350+ continuous monitoring points filter bots, datacenter IPs, VPNs, proxies and Tor before events hit CAPI. The IP database covers 361B+ IPs and ranges including 146.4B+ datacenter IPs. TCF 2.2 certified first-party CMP on the same pipeline. SignUp Cops adds form-level fraud detection. Setup is paste 1 script + 1 CNAME, live in 5 to 30 minutes.
-
-Frustrations: Not a Fathom dashboard replacement. The dashboard is built for performance and trust signals, not for the no-banner privacy-pure aesthetic Fathom owns. SOC 2 Type II is in progress, not finished. Google Consent Mode v2 deeper integration is in progress. DSAR API and SSO/SAML are planned, not shipped.
-
-Wish List: SOC 2 closed out. Native side-by-side widget for teams who want Fathom on the marketing pages and DataCops on the funnel pages.
-
-Value for Money: 8.5/10. Best fit when paid acquisition shows up.
-
-Pricing: Free (2,000 sessions, real, no card). Growth $7.99/mo (5,000 sessions, unlimited Meta + Google CAPI). Business $49/mo (50,000 sessions, full CRM sync). Organization $299/mo (300,000 sessions). Enterprise on quote.
-
----
-
-## So what should you actually use?
-
-Want the cleanest privacy-pure traffic dashboard, no banner, no cookies? Stay on Fathom.
-
-Want the same posture cheaper or self-hosted? Try Plausible.
-
-Want the smallest possible footprint and you have one tiny site? Try Simple Analytics or Umami.
-
-Want funnels, session recordings and product analytics depth? Try PostHog.
-
-Want to keep Fathom for the marketing-page dashboard and add server-side CAPI + IVT filtering + TCF 2.2 consent + first-party event spine on a CNAME? Try DataCops.
-
-This is the stack-with answer, not the rip-and-replace one. The honest framing is 'Fathom for counts, DataCops for revenue trust'.
-
----
-
-## The mistake I see people make
-
-People buy Fathom for the privacy posture, then spin up Meta and Google ads three months later and assume the analytics tool will somehow handle it. It will not, by design. Then the June 15, 2026 Consent Mode change lands, conversions in Google Ads silently drop, IVT eats a quarter of the paid spend, and the team blames the analytics vendor for a job the vendor never claimed to do. Fathom's own acquisition post made the roadmap explicit. The fix is to keep Fathom for what it is good at and add the missing trust layer next to it before the ad budget grows large enough to make the gap painful.
-
----
-
-## Now your turn
-
-If you are running Fathom and spending on paid ads in 2026, what is your CAPI and Consent Mode story? Are you handling it elsewhere or running blind on the paid traffic? Drop your stack. Curious to see how teams are bridging the gap.
-
----
-
-Research by [DataCops](https://www.joindatacops.com) · First-party tracking, consent infrastructure & fraud prevention.
+Research by [DataCops](https://www.joindatacops.com) — first-party tracking, consent infrastructure, fraud prevention, and server-side CAPI for Meta, Google, TikTok, and LinkedIn.
